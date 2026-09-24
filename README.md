@@ -131,6 +131,7 @@ Tailscale 側の仕様として、MagicDNS (`100.100.100.100`) 単体では IPv6
 | `MACVLAN_SUBNET` | 有線 LAN IPv4 サブネット CIDR | `192.168.200.0/24` |
 | `MACVLAN_GATEWAY` | 有線 LAN IPv4 ゲートウェイ | `192.168.200.1` |
 | `MACVLAN_IP` | 割当 IPv4 アドレス (空指定で自動割当) | `192.168.200.250` |
+| `MACVLAN_MAC` | Macvlan の固定 MAC アドレス。LAN 内で重複しない値を指定し、再作成後も維持する | `02:xx:xx:xx:xx:xx` |
 | `IPVLAN_WIFI_NET_NAME` | 利用する Docker IPvlan ネットワーク名 | `ipvlan_wifi` |
 | `IPVLAN_WIFI_PARENT` | Wi-Fi 物理インターフェース名 | `wlan0`, `wlp2s0` |
 | `IPVLAN_WIFI_SUBNET` | Wi-Fi IPv4 サブネット CIDR | `192.168.55.0/24` |

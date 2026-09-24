@@ -23,6 +23,7 @@ services:
         networks:
             adgnet:
                 ipv4_address: ${MACVLAN_IP}
+                mac_address: ${MACVLAN_MAC}
 
         volumes:
             - ./data_tailscale:/var/lib/tailscale
@@ -58,4 +59,3 @@ networks:
     adgnet:
         name: ${MACVLAN_NETWORK_NAME:-macvlan_lan}
         external: true
-

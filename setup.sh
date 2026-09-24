@@ -472,6 +472,13 @@ if [ ! -f "$ENV_FILE" ]; then
     fi
 fi
 
+# MAC アドレスは初回だけ生成し、セットアップを再実行しても維持する。
+if ! grep -q '^MACVLAN_MAC=..:..:..:..:..:..$' "$ENV_FILE"; then
+    MAC_SUFFIX=$(od -An -N5 -tx1 /dev/urandom | tr -d ' \n' | sed 's/\(..\)/:\1/g')
+    sed -i '/^MACVLAN_MAC=/d' "$ENV_FILE"
+    echo "MACVLAN_MAC=02$MAC_SUFFIX" >> "$ENV_FILE"
+fi
+
 # 検出したパラメータを .env に反映
 sed -i '/^MACVLAN_NETWORK_NAME=/d' "$ENV_FILE"
 sed -i '/^MACVLAN_PARENT=/d' "$ENV_FILE"
