@@ -162,6 +162,14 @@ while true; do
         if ! cmp -s /opt/adguardhome/work/hosts.tmp /opt/adguardhome/work/hosts 2>/dev/null; then
             echo "Updating /opt/adguardhome/work/hosts with new Tailscale hosts..."
             cat /opt/adguardhome/work/hosts.tmp > /opt/adguardhome/work/hosts 2>/dev/null || true
+            # AdGuard Home watches the /etc directory, so writes through the
+            # bind-mounted hosts file never trigger a reload.  Restart it
+            # (shared PID namespace, restart policy brings it back) so the
+            # new hosts are actually picked up.
+            for pid in $(pidof AdGuardHome 2>/dev/null); do
+                echo "Restarting AdGuard Home (pid $pid) to reload hosts..."
+                kill -TERM "$pid" 2>/dev/null || true
+            done
         fi
     else
         echo "WARN: Generated hosts.tmp is empty or invalid. Skipping update."
